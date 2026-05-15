@@ -3,46 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume Validator</title>
+    <title>Resume Validator - AI-Powered Resume Validation</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .job-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .job-card {
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+        .btn-upload {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
 </head>
 <body>
-    <div class="container mt-5">
-        <h1 class="text-center mb-4">AI-Powered Resume Validator</h1>
+    <div class="container job-list">
+        <h1 class="text-center mb-4">Resume Validator</h1>
+        <p class="text-center">Post job openings and validate resumes with AI.</p>
         
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-                        {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-        
-        <div class="row">
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">For Companies</h5>
-                        <p class="card-text">Post job listings and validate applicant credentials.</p>
-                        <a href="{{ url_for('post_job') }}" class="btn btn-primary">Post a Job</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">For Applicants</h5>
-                        <p class="card-text">Apply for jobs and upload your resume and supporting documents.</p>
-                        <a href="{{ url_for('apply', job_id=1) }}" class="btn btn-primary">Apply Now</a>
-                    </div>
-                </div>
-            </div>
+        <div class="text-center mb-4">
+            <a href="/post_job" class="btn btn-primary">Post a Job</a>
         </div>
+        
+        <h2>Available Jobs</h2>
+        {% if jobs %}
+            {% for job in jobs %}
+                <div class="job-card">
+                    <h3>{{ job.title }}</h3>
+                    <p>{{ job.description }}</p>
+                    <p><strong>Requirements:</strong> {{ job.requirements }}</p>
+                    <a href="/job/{{ job.id }}" class="btn btn-upload">Upload Resume</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-center">No jobs posted yet. Be the first to post one!</p>
+        {% endif %}
     </div>
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

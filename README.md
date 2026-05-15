@@ -1,40 +1,43 @@
-# AI-Powered Resume Validator
+# Resume Validator - AI-Powered Resume Validation for Job Applications
 
-A web-based tool for validating job applicants' resumes and supporting documents using AI. Companies can post job listings, and applicants must upload resumes along with proof of credentials (e.g., certificates, transcripts). The system uses AI to verify authenticity and generate a trust score.
+A minimal open-source tool for posting job openings and validating resumes against job requirements.
 
-## Features (MVP)
-- **Job Listings:** Companies can post job openings.
-- **Document Upload:** Applicants upload resumes and supporting documents.
-- **AI Validation:** Check for fake degrees, verify work experience, and match skills to job requirements.
-- **Trust Score:** Generate a score based on document authenticity and relevance.
-- **Dashboard:** Companies can view applicant trust scores and documents.
+## Features
+- Post job openings with specific requirements.
+- Upload resumes (PDF/DOCX) for validation.
+- Use AI to check for keywords, skills, and experience matching the job description.
+- Provide feedback to applicants on how to improve their resumes.
 
-## Technical Architecture
+## Tech Stack
+- **Backend:** Python + Flask + SQLite
+- **Frontend:** HTML/CSS/JS + Bootstrap
+- **Resume Parsing:** PyPDF2, python-docx
 
-### Backend
-- **Framework:** Flask (Python)
-- **Database:** SQLite (for job listings and user data)
-- **File Handling:** Werkzeug for secure file uploads
-- **AI:** spaCy (NLP for resume parsing), PyPDF2 (document extraction), scikit-learn (trust score model)
+## Setup
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/fairyfemirins/resume-validator.git
+   cd resume-validator
+   ```
 
-### Frontend
-- **Framework:** Bootstrap (HTML/CSS/JavaScript)
-- **Features:**
-  - Responsive design (mobile/desktop)
-  - Job posting form
-  - Document upload form
+2. Install dependencies:
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   ```
 
-### Data Flow
-1. Company posts a job listing.
-2. Applicant uploads resume and supporting documents.
-3. AI validates documents and generates a trust score.
-4. Company views applicant trust scores and documents.
+3. Run the server:
+   ```bash
+   python app.py
+   ```
 
-## Roadmap
-- **User Accounts:** Companies and applicants can create profiles.
-- **Automated Interviews:** AI-powered video interviews.
-- **Skill Assessments:** Online tests for applicants.
-- **Analytics:** Insights for companies (e.g., average trust score per job).
+4. Open `http://localhost:5006` in your browser.
+
+## Usage
+1. **Post a Job:** Click "Post a Job" and fill in the job details.
+2. **Upload a Resume:** Click "Upload Resume" on a job posting and upload a PDF/DOCX file.
+3. **View Feedback:** See the match score and suggestions for improvement.
 
 ## License
 MIT

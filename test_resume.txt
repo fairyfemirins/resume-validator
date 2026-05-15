@@ -1,0 +1,10 @@
+John Doe
+Software Engineer
+
+Skills:
+- Python
+- Flask
+- SQL
+
+Experience:
+- 5 years as a Software Engineer
